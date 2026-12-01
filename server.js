@@ -9,7 +9,7 @@ const { createTask,
     getOne,
     updatetask,
     deleteTask
-} = require('./routes/routesTask')
+} = require('./routesTask')
 
 // load dotenv
 dotenv.config()
