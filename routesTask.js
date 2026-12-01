@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router()
-const task = require('../Schema/SchemaTask')
+const task = require('../SchemaTask')
 // const tasks = []
 
 // get all tasks 
