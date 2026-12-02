@@ -14,7 +14,7 @@ const { createTask,
 // load dotenv
 dotenv.config()
 
-port = process.env.Port;
+port = process.env.Port || 5000;
 
 //body parser
 app.use(express.json());
@@ -32,6 +32,6 @@ app.get('/', (req, res) => {
     res.send("get req success")
 })
 
-app.listen(port, () => {
+app.listen(port, "0.0.0.0",() => {
     console.log("Server Running..")
 }) 
