@@ -1,6 +1,7 @@
-
 import "./App.css";
 import { useState, useEffect } from "react";
+
+const API_URL = "https://taskmanager-6-gbpn.onrender.com";
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -10,11 +11,12 @@ function App() {
   const [editId, setEditId] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/")
+    fetch(`${API_URL}/`)
       .then((res) => res.json())
       .then((data) => {
         setTasks(data.data);
-      });
+      })
+      .catch((error) => console.error("Fetch error:", error));
   }, []);
 
   const handleSubmit = async (e) => {
@@ -33,7 +35,7 @@ function App() {
     // UPDATE
     if (editId) {
       const response = await fetch(
-        `http://localhost:5000/tasks/${editId}`,
+        `${API_URL}/tasks/${editId}`,
         {
           method: "PUT",
           headers: {
@@ -57,7 +59,7 @@ function App() {
     // CREATE
     else {
       const response = await fetch(
-        "http://localhost:5000/tasks",
+        `${API_URL}/tasks`,
         {
           method: "POST",
           headers: {
@@ -83,7 +85,7 @@ function App() {
   };
 
   const handleDelete = async (id) => {
-    await fetch(`http://localhost:5000/tasks/${id}`, {
+    await fetch(`${API_URL}/tasks/${id}`, {
       method: "DELETE",
     });
 
